@@ -1,3 +1,4 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:NetworkTester.UI.ViewModels"
@@ -8,18 +9,57 @@
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="NetworkTester.UI">
+    
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <StackPanel HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Spacing="10">
-        <TextBox Name="IPField" Text="{Binding Greeting}" />
-        <Button Click="Button_OnClick">Calculate</Button>
-    </StackPanel>
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="12" RowSpacing="10">
+
+        <StackPanel Grid.Row="0" Spacing="8" IsEnabled="{Binding !IsBusy}">
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="IP:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding Ip}" />
+                <TextBlock Text="Порт:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding Port}" />
+                <RadioButton GroupName="Protocol" Content="TCP" IsChecked="{Binding IsTcp}" />
+                <RadioButton GroupName="Protocol" Content="UDP" IsChecked="{Binding IsUdp}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Количество пакетов от:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding CountMin}" />
+                <TextBlock Text="до:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding CountMax}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Длина пакета (минимум 28) от:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding LengthMin}" />
+                <TextBlock Text="до:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding LengthMax}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Задержка между пакетами, мс, от:" VerticalAlignment="Center" />
+                <TextBox  Text="{Binding PauseMin}" />
+                <TextBlock Text="до:" VerticalAlignment="Center" />
+                <TextBox Text="{Binding PauseMax}" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+            <Button Content="Отправить" Command="{Binding SendCommand}" />
+            <Button Content="Принимать" Command="{Binding ReceiveCommand}" />
+            <Button Content="Остановить" Command="{Binding StopCommand}" />
+            <Button Content="Очистить" Command="{Binding ClearLogCommand}" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatsText}" MinHeight="36" TextWrapping="Wrap" />
+
+        <ListBox Grid.Row="3" ItemsSource="{Binding LogLines}" />
+    </Grid>
 
 </Window>

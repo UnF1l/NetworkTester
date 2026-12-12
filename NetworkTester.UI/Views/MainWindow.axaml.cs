@@ -11,9 +11,4 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    private void Button_OnClick(object? sender, RoutedEventArgs e)
-    {
-        IPField.Text = "xD";
-        Debug.WriteLine("Click!");
-    }
 }

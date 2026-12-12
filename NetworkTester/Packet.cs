@@ -10,24 +10,25 @@ namespace NetworkTester
         int Constant;
         int ID;
         public int Lenght { get; }
-        long Counter;
+        public long Counter { get; }
+
         DateTime Time;
 
         public Packet(int constant, int lenght, long counter)
         {
-            this.Constant = constant;
-            this.ID = Random.Shared.Next();
-            this.Lenght = lenght;
-            this.Counter = counter;
+            Constant = constant;
+            ID = Random.Shared.Next();
+            Lenght = lenght;
+            Counter = counter;
             Time = DateTime.Now;
         }
 
         public Packet(byte[] bytes)
         {
-            this.Constant = BinaryPrimitives.ReadInt32BigEndian(bytes);
-            this.ID = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(4));
-            this.Lenght = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(8));
-            this.Counter = BinaryPrimitives.ReadInt64BigEndian(bytes.AsSpan(12));
+            Constant = BinaryPrimitives.ReadInt32BigEndian(bytes);
+            ID = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(4));
+            Lenght = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(8));
+            Counter = BinaryPrimitives.ReadInt64BigEndian(bytes.AsSpan(12));
             Time = new DateTime(BinaryPrimitives.ReadInt64BigEndian(bytes.AsSpan(20)));
         }
 
